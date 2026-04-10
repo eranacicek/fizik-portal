@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fizik Portal | 10. Sınıf Akademi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Pürüzsüz kaydırma efekti */
+        html { scroll-behavior: smooth; }
+        /* Özel slider tasarımı */
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: #2563eb;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans">
+
+    <nav class="bg-white border-b border-slate-200 p-4 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="text-2xl font-black text-blue-600 tracking-tighter italic">FİZİKPORTAL</div>
+            <div class="hidden md:flex space-x-6 text-sm font-bold text-slate-600 uppercase tracking-widest">
+                <a href="#" class="hover:text-blue-600 transition">Ana Sayfa</a>
+                <a href="#" class="hover:text-blue-600 transition">Üniteler</a>
+                <a href="#" class="hover:text-blue-600 transition">Hakkında</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="bg-blue-600 py-20 px-4 text-center text-white">
+        <h1 class="text-5xl md:text-6xl font-black mb-4">Fiziği Görerek Keşfet!</h1>
+        <p class="text-xl opacity-90 max-w-2xl mx-auto font-light">
+            10. sınıf müfredatına uygun, etkileşimli deneyler ve pratik notlarla başarıya giden en kısa yol.
+        </p>
+    </section>
+
+    <main class="container mx-auto px-4 -mt-12 mb-20">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 flex flex-col items-start transition hover:scale-105">
+                <div class="bg-red-50 p-3 rounded-xl mb-6 text-red-500 text-2xl">
+                    <i class="fas fa-arrow-up"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-800 mb-2">Potansiyel Enerji</h2>
+                <p class="text-slate-500 mb-8 flex-grow">Yükseklik ve kütlenin enerjiye dönüşümünü canlı simülasyonla incele.</p>
+                <button id="btn-notlar" class="w-full border-2 border-blue-600 text-blue-600 py-4 rounded-2xl font-bold hover:bg-blue-50 transition">
+    Notları Oku
+</button>
+<section id="notlar-icerik" class="hidden mt-20 p-8 md:p-12 bg-white rounded-[40px] shadow-2xl border border-blue-100">
+    <div class="text-center mb-10">
+        <span class="bg-blue-100 text-blue-700 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest">Sınav Hazırlık</span>
+        <h2 class="text-4xl font-black text-slate-800 mt-4">Mekanik Enerji <span class="text-blue-600">Özet Notlar</span></h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-slate-50 p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition">
+            <h3 class="text-lg font-bold text-red-500 mb-4 flex items-center">
+                <i class="fas fa-arrow-up mr-2"></i> Potansiyel Enerji
+            </h3>
+            <div class="bg-white p-4 rounded-2xl text-center font-mono text-xl font-bold text-slate-800 mb-4 border border-slate-100">
+                Ep = m · g · h
+            </div>
+            <p class="text-sm text-slate-600">Cismin yerden yüksekliği arttıkça artar. Yerçekimi ivmesi (g) genellikle 9.8 veya 10 m/s² alınır.</p>
+        </div>
+
+        <div class="bg-slate-50 p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition">
+            <h3 class="text-lg font-bold text-green-500 mb-4 flex items-center">
+                <i class="fas fa-bolt mr-2"></i> Kinetik Enerji
+            </h3>
+            <div class="bg-white p-4 rounded-2xl text-center font-mono text-xl font-bold text-slate-800 mb-4 border border-slate-100">
+                Ek = 1/2 · m · v²
+            </div>
+            <p class="text-sm text-slate-600">Hızın <strong>karesi</strong> ile orantılıdır. Hız 3 katına çıkarsa, enerji 9 katına çıkar!</p>
+        </div>
+
+        <div class="bg-slate-50 p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition">
+            <h3 class="text-lg font-bold text-blue-500 mb-4 flex items-center">
+                <i class="fas fa-sync mr-2"></i> Mekanik Enerji
+            </h3>
+            <div class="bg-white p-4 rounded-2xl text-center font-mono text-xl font-bold text-slate-800 mb-4 border border-slate-100">
+                Em = Ep + Ek
+            </div>
+            <p class="text-sm text-slate-600">Sürtünmesiz ortamlarda toplam mekanik enerji her zaman korunur (değişmez).</p>
+        </div>
+    </div>
+
+    <div class="mt-12 overflow-hidden rounded-3xl border border-slate-100">
+        <table class="w-full text-left border-collapse">
+            <thead class="bg-slate-800 text-white text-sm uppercase">
+                <tr>
+                    <th class="p-4">Sembol</th>
+                    <th class="p-4">Kavram</th>
+                    <th class="p-4">Birim (SI)</th>
+                </tr>
+            </thead>
+            <tbody class="text-slate-700">
+                <tr class="border-b border-slate-50 hover:bg-slate-50">
+                    <td class="p-4 font-bold italic">m</td>
+                    <td class="p-4">Kütle</td>
+                    <td class="p-4 text-blue-600 font-bold">Kilogram (kg)</td>
+                </tr>
+                <tr class="border-b border-slate-50 hover:bg-slate-50 bg-slate-50/50">
+                    <td class="p-4 font-bold italic">v</td>
+                    <td class="p-4">Hız</td>
+                    <td class="p-4 text-blue-600 font-bold">Metre/Saniye (m/s)</td>
+                </tr>
+                <tr class="border-b border-slate-50 hover:bg-slate-50">
+                    <td class="p-4 font-bold italic">E</td>
+                    <td class="p-4">Enerji / İş</td>
+                    <td class="p-4 text-blue-600 font-bold">Joule (J)</td>
+                </tr>
+                <tr class="hover:bg-slate-50 bg-slate-50/50">
+                    <td class="p-4 font-bold italic">h</td>
+                    <td class="p-4">Yükseklik</td>
+                    <td class="p-4 text-blue-600 font-bold">Metre (m)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+            </div>
+
+            <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 flex flex-col items-start transition hover:scale-105">
+    <div class="bg-green-50 p-3 rounded-xl mb-6 text-green-500 text-2xl">
+        <i class="fas fa-bolt"></i>
+    </div>
+    <h2 class="text-2xl font-bold text-slate-800 mb-2">Kinetik Enerji</h2>
+    <p class="text-slate-500 mb-8 flex-grow">Hızlanan cisimlerin enerjisi nasıl değişir? Canlı simülasyonla keşfet.</p>
+    <button id="btn-kinetik" class="w-full bg-green-600 text-white py-4 rounded-2xl font-bold hover:bg-green-700 transition shadow-lg shadow-green-100">
+        Laboratuvarı Başlat
+    </button>
+</div>
+<section id="kinetik-icerik" class="hidden mt-20 p-4 md:p-10 bg-white rounded-[40px] shadow-2xl border border-green-100">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        
+        <div class="bg-slate-50 rounded-3xl p-8 border-2 border-dashed border-slate-200 relative overflow-hidden">
+            <div class="relative h-48 w-full border-b-8 border-slate-800 mb-4 overflow-hidden">
+                <div id="k-ball" class="w-12 h-12 bg-green-500 rounded-full shadow-lg absolute bottom-0 left-0 flex items-center justify-center text-white font-bold">
+                    v
+                </div>
+            </div>
+            
+            <div class="mt-10 space-y-6">
+                <div class="bg-white p-4 rounded-2xl shadow-sm">
+                    <label class="block text-sm font-black text-slate-700 uppercase mb-2">Cisim Kütlesi (m): <span id="km-val" class="text-green-600">10</span> kg</label>
+                    <input type="range" id="km-slider" min="1" max="100" value="10" class="w-full h-2 bg-green-100 rounded-lg appearance-none cursor-pointer">
+                </div>
+                <div class="bg-white p-4 rounded-2xl shadow-sm">
+                    <label class="block text-sm font-black text-slate-700 uppercase mb-2">Hız (v): <span id="kv-val" class="text-green-600">5</span> m/s</label>
+                    <input type="range" id="kv-slider" min="0" max="50" value="5" class="w-full h-2 bg-green-100 rounded-lg appearance-none cursor-pointer">
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col justify-center space-y-8">
+            <div>
+                <span class="bg-green-100 text-green-700 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest">Kinetik Analiz</span>
+                <h2 class="text-4xl font-black text-slate-800 mt-4 leading-tight">Hareketin <br><span class="text-green-600">Enerji Gücü</span></h2>
+            </div>
+
+            <div class="bg-slate-900 text-white p-8 rounded-3xl shadow-2xl">
+                <p class="text-sm opacity-60 font-bold tracking-widest uppercase mb-1">Kinetik Enerji (Ek)</p>
+                <div class="flex items-baseline space-x-2">
+                    <h3 id="total-kinetik" class="text-6xl font-black text-green-400">125</h3>
+                    <span class="text-2xl font-bold text-white opacity-50">Joule</span>
+                </div>
+            </div>
+
+            <p class="text-slate-500 italic text-sm border-l-4 border-green-600 pl-4">
+                "Kinetik enerji hızın karesi ile doğru orantılıdır. Hız iki katına çıkarsa, enerji dört katına çıkar! Formül: Ek = 1/2 · m · v²"
+            </p>
+        </div>
+    </div>
+</section>
+
+            <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 flex flex-col items-start transition hover:scale-105">
+                <div class="bg-blue-50 p-3 rounded-xl mb-6 text-blue-500 text-2xl">
+                    <i class="fas fa-square-root-variable"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-800 mb-2">Hızlı Özet</h2>
+                <p class="text-slate-500 mb-8 flex-grow">Sınav öncesi tüm formülleri ve birimleri tek bir sayfada gör.</p>
+                <button class="w-full border-2 border-blue-600 text-blue-600 py-4 rounded-2xl font-bold hover:bg-blue-50 transition">
+                    Notları Oku
+                </button>
+            </div>
+
+        </div>
+
+        <section id="potansiyel-icerik" class="hidden mt-20 p-4 md:p-10 bg-white rounded-[40px] shadow-2xl border border-blue-100">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                
+                <div class="bg-slate-50 rounded-3xl p-8 border-2 border-dashed border-slate-200 relative overflow-hidden">
+                    <div class="relative h-80 w-full flex items-end justify-center border-b-8 border-slate-800 pb-1">
+                        <div id="ball" class="w-16 h-16 bg-red-500 rounded-full shadow-2xl flex items-center justify-center text-white font-black transition-all duration-150" style="bottom: 10px; position: absolute;">
+                            m
+                        </div>
+                    </div>
+                    
+                    <div class="mt-10 space-y-6">
+                        <div class="bg-white p-4 rounded-2xl shadow-sm">
+                            <label class="block text-sm font-black text-slate-700 uppercase mb-2">Cisim Kütlesi: <span id="m-val" class="text-blue-600">10</span> kg</label>
+                            <input type="range" id="m-slider" min="1" max="100" value="10" class="w-full h-2 bg-blue-100 rounded-lg appearance-none cursor-pointer">
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl shadow-sm">
+                            <label class="block text-sm font-black text-slate-700 uppercase mb-2">Yükseklik: <span id="h-val" class="text-blue-600">5</span> m</label>
+                            <input type="range" id="h-slider" min="0" max="120" value="5" class="w-full h-2 bg-blue-100 rounded-lg appearance-none cursor-pointer">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col justify-center space-y-8">
+                    <div>
+                        <span class="bg-blue-100 text-blue-700 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest">Canlı Simülasyon Verisi</span>
+                        <h2 class="text-4xl font-black text-slate-800 mt-4 leading-tight">Potansiyel Enerji <br><span class="text-blue-600">Analiz Paneli</span></h2>
+                    </div>
+
+                    <div class="bg-slate-900 text-white p-8 rounded-3xl shadow-2xl transform transition hover:rotate-1">
+                        <p class="text-sm opacity-60 font-bold tracking-widest uppercase mb-1">Toplam Enerji (Ep)</p>
+                        <div class="flex items-baseline space-x-2">
+                            <h3 id="total-energy" class="text-6xl font-black text-blue-400">490.5</h3>
+                            <span class="text-2xl font-bold text-white opacity-50">Joule</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 bg-slate-100 rounded-2xl">
+                            <p class="text-xs font-bold text-slate-500 uppercase">Yerçekimi (g)</p>
+                            <p class="text-lg font-bold text-slate-800">9.81 m/s²</p>
+                        </div>
+                        <div class="p-4 bg-slate-100 rounded-2xl">
+                            <p class="text-xs font-bold text-slate-500 uppercase">Durum</p>
+                            <p class="text-lg font-bold text-green-600">Stabil</p>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-500 italic text-sm border-l-4 border-blue-600 pl-4">
+                        "Potansiyel enerji, cismin kütlesi (m), yerçekimi ivmesi (g) ve yüksekliğinin (h) çarpımına eşittir. Yükseklik arttıkça depolanan enerji artar."
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center py-10 text-slate-400 text-sm">
+        &copy; 2026 FizikPortal | Rana tarafından geliştirildi.
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
